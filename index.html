@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agency LIVE Operations Hub</title>
+  <meta name="description" content="Agency LIVE external navigation for creator LIVE setup, daily applications, merchant LIVE, Mega LIVE and operations tools." />
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --surface-strong: #eef3f8;
+      --text: #172033;
+      --muted: #5a687c;
+      --line: #dbe3ec;
+      --line-strong: #c8d3e0;
+      --primary: #2458d3;
+      --primary-soft: #edf3ff;
+      --accent: #0f766e;
+      --accent-soft: #edf9f7;
+      --warning: #b76e00;
+      --warning-soft: #fff6e8;
+      --danger: #ba3f2d;
+      --danger-soft: #fff1ed;
+      --shadow: 0 18px 40px rgba(23, 32, 51, 0.06);
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --radius-sm: 14px;
+      --max-width: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .page-shell {
+      width: min(var(--max-width), calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 56px;
+    }
+
+    .hero {
+      background: linear-gradient(180deg, #ffffff 0%, #fafcff 100%);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      border-radius: 28px;
+      padding: 32px;
+    }
+
+    .hero-topline {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #d7e4ff;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    h1 {
+      margin: 18px 0 12px;
+      max-width: 860px;
+      font-size: clamp(34px, 4.6vw, 56px);
+      line-height: 1.05;
+      letter-spacing: -0.045em;
+      color: var(--text);
+    }
+
+    .hero-subtitle {
+      max-width: 800px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.75;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 28px;
+      margin: 18px 0 0;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .hero-stat {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .hero-stat-value {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: var(--primary);
+    }
+
+    .hero-stat-label {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .announcement {
+      margin-top: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px 20px;
+    }
+
+    .announcement-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .announcement-items {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .announcement-items li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .announcement-items li .bullet {
+      flex-shrink: 0;
+      margin-top: 5px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #9fb3cd;
+    }
+
+    .announcement-items li.urgent {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .announcement-items li.urgent .bullet {
+      background: var(--primary);
+    }
+
+    .announcement-link,
+    .pill-link {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary);
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 800;
+      border: 1px solid var(--primary);
+    }
+
+    .tab-nav-wrap {
+      margin-top: 28px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      padding: 12px;
+    }
+
+    .tab-nav {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .tab-button {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 16px;
+      padding: 14px 12px;
+      text-align: left;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .tab-button:hover,
+    .tab-button:focus-visible {
+      background: #f7f9fc;
+      color: var(--text);
+      outline: none;
+    }
+
+    .tab-button.active {
+      background: var(--primary-soft);
+      color: var(--text);
+      border-color: #dbe6ff;
+    }
+
+    .tab-emoji {
+      display: block;
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .tab-title {
+      display: block;
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.45;
+    }
+
+    .tab-subtitle {
+      display: block;
+      margin-top: 4px;
+      font-size: 12px;
+      color: inherit;
+      opacity: 0.86;
+    }
+
+    .tab-panels { margin-top: 24px; }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .section-header { margin-bottom: 20px; }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: #eff4f8;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      margin: 14px 0 8px;
+      font-size: clamp(24px, 3.4vw, 34px);
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+
+    .section-desc {
+      margin: 0;
+      max-width: 860px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    .section-category {
+      margin: 8px 0 18px;
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .grid-steps,
+    .grid-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+
+    .card {
+      position: relative;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 18px;
+      bottom: 18px;
+      width: 4px;
+      border-radius: 0 4px 4px 0;
+      background: #d8e2ef;
+    }
+
+    .step-badge,
+    .card-tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 42px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      border: 1px solid #d9e4ff;
+    }
+
+    .card-tag {
+      min-width: auto;
+      background: #f3f7fb;
+      color: var(--text);
+      border-color: var(--line);
+    }
+
+    .card h3 {
+      margin: 18px 0 10px;
+      font-size: 22px;
+      line-height: 1.28;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.72;
+    }
+
+    .card ul {
+      margin: 12px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.68;
+    }
+
+    .card li + li { margin-top: 6px; }
+
+    .compact-card {
+      display: grid;
+      grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.2fr);
+      gap: 18px;
+      align-items: start;
+      grid-column: 1 / -1;
+    }
+
+    .compact-card h3 { margin-top: 10px; }
+
+    .feature-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .feature-row {
+      display: grid;
+      grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.4fr) auto;
+      gap: 16px;
+      align-items: center;
+      padding: 16px 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow);
+    }
+
+    .feature-row strong {
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.35;
+    }
+
+    .feature-row span {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .card-actions {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      align-items: flex-start;
+    }
+
+    .action-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--primary);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .action-link::after {
+      content: '↗';
+      font-size: 14px;
+    }
+
+    .inline-note,
+    .highlight-note {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.68;
+    }
+
+    .highlight-note {
+      margin-top: 18px;
+      background: var(--warning-soft);
+      border-color: #f0d8a4;
+      color: #725112;
+    }
+
+    .strategy-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 18px 0 24px;
+    }
+
+    .strategy-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .strategy-item strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 15px;
+      color: var(--text);
+    }
+
+    .strategy-item span {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.62;
+    }
+
+    .table-wrap {
+      margin-top: 18px;
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 760px;
+    }
+
+    th,
+    td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      text-align: left;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    th {
+      background: #f7f9fc;
+      color: var(--text);
+      font-weight: 800;
+    }
+
+    tr:last-child td { border-bottom: 0; }
+
+    .footer {
+      margin-top: 30px;
+      padding: 22px 24px;
+      border-radius: 22px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .footer p {
+      margin: 6px 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .footer strong { color: var(--text); }
+
+    @media (max-width: 960px) {
+      .tab-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-steps,
+      .grid-cards,
+      .strategy-strip { grid-template-columns: 1fr; }
+      .compact-card,
+      .feature-row { grid-template-columns: 1fr; }
+      .feature-row .action-link { justify-self: start; }
+      .announcement { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (max-width: 640px) {
+      .page-shell { width: min(100% - 20px, var(--max-width)); padding-top: 18px; }
+      .hero { padding: 22px 18px; border-radius: 22px; }
+      .tab-nav-wrap { padding: 10px; }
+      .tab-nav { grid-template-columns: 1fr; }
+      .tab-button { padding: 13px 12px; }
+      .card { padding: 18px; border-radius: 20px; }
+      .footer { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-shell">
+    <section class="hero">
+      <div class="hero-topline">TikTok LIVE Agency Information Portal</div>
+      <h1>Agency LIVE Operations Hub</h1>
+      <p class="hero-subtitle">Start creator LIVE, submit daily requests, plan Mega LIVE, manage merchant LIVE, and check data tools in one place.</p>
+
+      <div class="announcement" role="region" aria-label="Latest update banner">
+        <div>
+          <div class="announcement-label">
+            <span class="label-icon">📢</span>
+            Latest Update
+          </div>
+          <ul class="announcement-items">
+            <li class="urgent">
+              <span class="bullet"></span>
+              <span>August traffic rules updated</span>
+            </li>
+            <li>
+              <span class="bullet"></span>
+              <span>Subsidy list is updated regularly — check the latest version before each LIVE plan. <a target="_blank" rel="noopener noreferrer" style="color: var(--primary); text-decoration: underline;" href="https://bytedance.larkoffice.com/wiki/ArKlw9HDUiNJ8bkv0LCcIjZKnEc?from=from_copylink&sheet=dIYyOs">View List</a></span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab-nav-wrap" aria-label="Agency operations navigation">
+      <div class="tab-nav" role="tablist" aria-label="Agency operations tabs">
+        <button class="tab-button active" role="tab" aria-selected="true" aria-controls="panel-started" id="tab-started" data-tab="started">
+          <span class="tab-emoji">🚀</span>
+          <span class="tab-title">Get Started</span>
+          <span class="tab-subtitle">First LIVE setup</span>
+        </button>
+        <button class="tab-button" role="tab" aria-selected="false" aria-controls="panel-applications" id="tab-applications" data-tab="applications">
+          <span class="tab-emoji">📝</span>
+          <span class="tab-title">Resource Support</span>
+          <span class="tab-subtitle">Traffic and subsidy</span>
+        </button>
+        <button class="tab-button" role="tab" aria-selected="false" aria-controls="panel-products" id="tab-products" data-tab="products">
+          <span class="tab-emoji">🛍️</span>
+          <span class="tab-title">Live for Merchant</span>
+          <span class="tab-subtitle">Merchant LIVE process</span>
+        </button>
+        <button class="tab-button" role="tab" aria-selected="false" aria-controls="panel-tools" id="tab-tools" data-tab="tools">
+          <span class="tab-emoji">📊</span>
+          <span class="tab-title">Features &amp; Data</span>
+          <span class="tab-subtitle">Growth features and data</span>
+        </button>
+        <button class="tab-button" role="tab" aria-selected="false" aria-controls="panel-compliance" id="tab-compliance" data-tab="compliance">
+          <span class="tab-emoji">✅</span>
+          <span class="tab-title">Guidance &amp; Compliance</span>
+          <span class="tab-subtitle">Rules and best practices</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="tab-panels">
+      <article class="tab-panel active" id="panel-started" role="tabpanel" aria-labelledby="tab-started">
+        <div class="section-header">
+          <span class="section-eyebrow">First LIVE Journey</span>
+          <h2 class="section-title">A 4-step launch path for new agencies</h2>
+          <p class="section-desc">Complete the required access setup, submit the creator whitelist, start LIVE, and then build a stable weekly rhythm.</p>
+        </div>
+
+        <div class="grid grid-steps">
+          <section class="card">
+            <span class="step-badge">Step 1</span>
+            <h3>Bind creators to the agency + onboard to TTGO</h3>
+            <p>Complete both agency binding and TTGO onboarding before submitting the creator whitelist.</p>
+            <ul>
+              <li>Followers: at least 1,000.</li>
+              <li>Age: at least 18 years old.</li>
+              <li>Content readiness: at least 3 posts with TikTok location services.</li>
+              <li>Path: Profile &gt; Menu &gt; TikTok Studio &gt; TikTok GO.</li>
+            </ul>
+            <div class="card-actions">
+              <a target="_blank" rel="noopener noreferrer" class="action-link" href="https://bytedance.sg.larkoffice.com/docx/Pl8RdFv9boImZ2xM68nlZ9mPgBg">TTGO Creator Center One-Pager</a>
+            </div>
+          </section>
+
+          <section class="card">
+            <span class="step-badge">Step 2</span>
+            <h3>Submit creator LIVE whitelist</h3>
+            <p>Submit the whitelist request directly with all required creator information.</p>
+            <ul>
+              <li>Required fields: creator UID, creator name, follower count, and profile link.</li>
+              <li>Cutoff: submit before 12 PM Jakarta Time.</li>
+              <li>Effectiveness: T+1 after submission.</li>
+              <li>Limit: up to 50 creators per submission.</li>
+            </ul>
+          </section>
+
+          <section class="card">
+            <span class="step-badge">Step 3</span>
+            <h3>Go LIVE and review weekly</h3>
+            <p>After streaming starts, review weekly performance around session count, duration pass rate, valid LIVE rooms, and next-week planning.</p>
+            <div class="card-actions">
+              <a target="_blank" rel="noopener noreferrer" class="action-link" href="https://bytedance.larkoffice.com/docx/Ak1SdMKv1oxP3uxRptYcDw9EnOc">Dashboard Manual EN</a>
+              <a target="_blank" rel="noopener noreferrer" class="action-link" href="https://bytedance.larkoffice.com/docx/YqZudENYZocd2LxngsIcZTbFn2b">Dashboard Manual ID</a>
+            </div>
+          </section>
+
+          <section class="card">
+            <span class="step-badge">Step 4</span>
+            <h3>Create a weekly streaming schedule</h3>
+            <p>Set the date, time slot, and duration for each creator. A single session longer than 2 hours is recommended as the baseline for regular valid LIVE operation.</p>
+          </section>
+          <section class="card compact-card">
+            <div>
+              <span class="card-tag">Host guidance</span>
+              <h3>Live Suggestions</h3>
+              <p>Use these points as the host's baseline checklist before and during each LIVE session.</p>
+              <div class="card-actions">
+                <a target="_blank" rel="noopener noreferrer" class="action-link" href="https://bytedance.larkoffice.com/wiki/PlV1wmQoRipHBZkTUaIcajqNnoc">View Original</a>
+              </div>
+            </div>
+            <ul>
+              <li>Explain the SKU, original price, LIVE-exclusive price, purchase path, redemption rules, store coverage, reservation needs, validity period, and refund policy.</li>
+              <li>Improve the room setup with bright natural lighting, clear image quality, clean set layout, suitable BGM, visible real food products, and clear promotion information.</li>
+              <li>Use a clear live process: warm welcome, promotion teaser, product introduction, scarcity cues, Q&amp;A interaction, payment reminder, and closing preview.</li>
+              <li>Start from a use case, highlight the core benefit, show the product clearly, create urgency, and guide the purchase with product pinning.</li>
+            </ul>
+          </section>
+        </div>
+      </article>
+
+      <article class="tab-panel" id="panel-applications" role="tabpanel" aria-labelledby="tab-applications">
+        <div class="section-header">
+          <span class="section-eyebrow">Resource Support</span>
+          <h2 class="section-title">Apply for traffic support, Mega LIVE resources, and subsidy guidance</h2>
+          <p class="section-desc">Manage both regular weekly operations and high-impact Mega LIVE sessions with the right resource requests.</p>
+        </div>
+
+        <div class="section-category">Section A: Regular LIVE Resources</div>
+        <div class="grid grid-cards">
+          <section class="card">
+            <span class="card-tag">Traffic</span>
+            <h3>Regular LIVE Traffic Support</h3>
+            <p>Each agency has 60 sessions per month, with 2 hours per session. Submit before 12 PM Jakarta Time for next-day processing.</p>
+            <ul>
+              <li>At least 10 traffic submissions are required each week.</li>
+              <li>Each week should cover at least 3 different UIDs.</li>
+              <li>If a week has fewer than 10 requests, next-month traffic resources may be suspended for one full month.</li>
+            </ul>
+            <div class="card-actions">
+              <a target="_blank" rel="noopener noreferrer" class="action-link" href="https://bit.ly/ttlsid_agencylivetraffic">Traffic Request System</a>
+              <a target="_blank" rel="noopener noreferrer" class="action-link" href="https://bytedance.sg.larkoffice.com/docx/Iyuqd9F1xohJw2x1NPhlPFPqgmu?from=from_copylink">Traffic Playbook</a>
+            </div>
+          </section>
+          <section class="card">
+            <span class="card-tag">Subsidy</span>
+            <h3>Regular Subsidy List</h3>
+            <p>The subsidy list is updated continuously. Check the latest version before each LIVE plan and product selection discussion.</p>
+            <div class="card-actions">
+              <a target="_blank" rel="noopener noreferrer" class="action-link" href="https://bytedance.larkoffice.com/wiki/ArKlw9HDUiNJ8bkv0LCcIjZKnEc?from=from_copylink&sheet=dIYyOs">Subsidy List</a>
+            </div>
+          </section>
+          <section class="card">
+            <span class="card-tag">Special Event</span>
+            <h3>Special Event Subsidy</h3>
+            <p>For special campaign periods such as Independence Day, dedicated subsidy support may be arranged separately. Detailed rules will be announced for each event.</p>
+          </section>
+          <section class="card">
+            <span class="card-tag">Whitelist</span>
+            <h3>Creator Whitelist Reference</h3>
+            <p>For first-time creator whitelisting, use the Get Started tab. This section keeps a quick reference link for later checks.</p>
+            <div class="card-actions">
+              <a class="action-link" href="#panel-started">Go to Get Started</a>
+            </div>
+          </section>
+        </div>
+
+        <div class="section-category" style="margin-top: 40px;">Section B: Mega LIVE Resources</div>
+        <div class="grid grid-cards">
+          <section class="card">
+            <span class="card-tag">Traffic</span>
+            <h3>Mega LIVE Traffic Application</h3>
+            <p>Mega LIVE is submitted separately and does not consume the regular monthly traffic quota.</p>
+            <ul>
+              <li>Each agency may apply for up to 2 Mega LIVE sessions per month.</li>
+              <li>Submit the application at least 7 days before the live date.</li>
+              <li>Prepare creator information, expected GMV, and the livestream plan before submission.</li>
+            </ul>
+          </section>
+          <section class="card">
+            <span class="card-tag">Subsidy</span>
+            <h3>Mega LIVE Subsidy</h3>
+            <p>For Mega LIVE, a 16% product subsidy may be provided. SKUs can be customized (each SKU ≥ $1, up to 30 SKUs per session). Detailed arrangements will be notified during the campaign period.</p>
+          </section>
+          <section class="card compact-card">
+            <div>
+              <span class="card-tag">Rules</span>
+              <h3>Mega LIVE Rules &amp; Incentives</h3>
+              <p>August Mega LIVE supports product subsidies and traffic resources for benchmark live sessions.</p>
+              <div class="card-actions">
+                <a target="_blank" rel="noopener noreferrer" class="action-link" href="https://bytedance.larkoffice.com/wiki/YvP9wRB43ieBX2kQ94vcxgQjnbc?from=from_copylink">View Original</a>
+              </div>
+            </div>
+            <ul>
+              <li>Creator threshold: either past-30-day livestream GMV exceeded $1,000, or at least 100K followers with 6 livestreams in the past 14 days.</li>
+              <li>Product planning: combine creator best-sellers with recent top-selling items, targeting 50–90 SKUs.</li>
+              <li>Subsidy: submit the final product list at least 5 days in advance; 16% product subsidy, with each SKU ≥ $1.</li>
+              <li>Incentive: single-session GMV ≥ $10,000 earns $500 worth of live traffic resources; GMV &lt; $1,000 cancels next-month Mega LIVE slot.</li>
+              <li>Timeline: each agency may apply for up to 2 Mega LIVE sessions per month and should submit at least 7 days before live.</li>
+            </ul>
+          </section>
+        </div>
+      </article>
+
+      <article class="tab-panel" id="panel-products" role="tabpanel" aria-labelledby="tab-products">
+        <div class="section-header">
+          <span class="section-eyebrow">Live for Merchant</span>
+          <h2 class="section-title">Manage merchant LIVE requests with direct on-page guidance</h2>
+          <p class="section-desc">Use this section for merchant account setup, merchant LIVE product application, live planning, and monthly Room ID submission.</p>
+        </div>
+        <div class="grid grid-cards">
+          <section class="card">
+            <span class="card-tag">Merchant LIVE</span>
+            <h3>Merchant LIVE Basics</h3>
+            <p>Merchant accounts are official merchant accounts, not creator accounts, and cannot be signed to agencies. Merchant LIVE follows a separate request flow.</p>
+            <ul>
+              <li>All information should be filled in one shared information sheet.</li>
+              <li>Requests can be submitted daily.</li>
+              <li>Effectiveness follows T+3 based on the merchant LIVE document.</li>
+            </ul>
+            <div class="card-actions">
+              <a target="_blank" rel="noopener noreferrer" class="action-link" href="https://bytedance.larkoffice.com/wiki/JVKLwOmrPiQp9dkMZEMc4Oibncz">Merchant LIVE Document</a>
+            </div>
+          </section>
+          <section class="card">
+            <span class="card-tag">2.1 White List</span>
+            <h3>Merchant Self-Live Account White List</h3>
+            <p>When submitting a merchant self-live white list request, provide apply time, Merchant ID, merchant name, TikTok account ID, account name, and confirmation screenshot with the merchant.</p>
+            <ul>
+              <li>Followers number should be no lower than 200.</li>
+              <li>The confirmation record should prove that the merchant authorizes the specified TikTok accounts to host LIVE for the merchant.</li>
+              <li>If the merchant account is already whitelisted and cooperation has started, fill in the merchant account and supporting proof directly.</li>
+            </ul>
+          </section>
+          <section class="card">
+            <span class="card-tag">2.2 Products</span>
+            <h3>Merchant 3 LIVE Products Application</h3>
+            <p>Submit Product ID and product name for the three merchant LIVE products.</p>
+            <ul>
+              <li>Products should be online.</li>
+              <li>No malicious price increase in the past 30 days.</li>
+              <li>Merchant and product MFRR should meet GNE requirements.</li>
+              <li>Negative review rate should also meet GNE requirements.</li>
+            </ul>
+          </section>
+          <section class="card">
+            <span class="card-tag">2.3 Live Plan</span>
+            <h3>Fill in Merchant LIVE Plan</h3>
+            <p>After LIVE products are approved, provide the merchant LIVE plan, including cooperation period, session frequency, and expected session volume.</p>
+            <ul>
+              <li>Example: 2-month cooperation, 1 LIVE per day, 10 sessions in June, 50 sessions in one month.</li>
+            </ul>
+          </section>
+          <section class="card">
+            <span class="card-tag">2.4 Room ID</span>
+            <h3>Fill in Completed LIVE Room IDs</h3>
+            <p>At the end of each month, collect all Room IDs for merchant LIVE sessions. The platform uses these Room IDs to count GMV redemption and agency incentives.</p>
+            <div class="card-actions">
+              <a target="_blank" rel="noopener noreferrer" class="action-link" href="https://bytedance.larkoffice.com/docx/Ak1SdMKv1oxP3uxRptYcDw9EnOc">Room ID Extraction Manual</a>
+            </div>
+          </section>
+        </div>
+      </article>
+
+      <article class="tab-panel" id="panel-tools" role="tabpanel" aria-labelledby="tab-tools">
+        <div class="section-header">
+          <span class="section-eyebrow">Features &amp; Data</span>
+          <h2 class="section-title">Use documented product features and data tools to improve LIVE performance</h2>
+          <p class="section-desc">This section follows the source table structure and keeps only items with available documentation links.</p>
+        </div>
+
+        <div class="section-category">Section A: Products &amp; Features</div>
+        <div class="feature-list">
+          <div class="feature-row">
+            <strong>LIVE Admin Permission Configuration</strong>
+            <span>Grant trusted fan users LIVE admin permissions before a session so they can support product operations and real-time monitoring.</span>
+            <a target="_blank" rel="noopener noreferrer" class="action-link" href="https://bytedance.larkoffice.com/wiki/YrclwUQjQiD02nk4T2RcxCSZnDV">View Original</a>
+          </div>
+          <div class="feature-row">
+            <strong>LIVE Combo Saver</strong>
+            <span>A dining product format where users purchase once, redeem multiple times, and refund unused portions.</span>
+            <a target="_blank" rel="noopener noreferrer" class="action-link" href="https://bytedance.larkoffice.com/wiki/SBHuwYZYXibKizk8BDAcxdaKnVf">View Original</a>
+          </div>
+          <div class="feature-row">
+            <strong>Creator LIVE Product Selection &amp; Management</strong>
+            <span>Select and manage products before or during LIVE, including product list management, SKU pinning, and performance tracking.</span>
+            <a target="_blank" rel="noopener noreferrer" class="action-link" href="https://bytedance.sg.larkoffice.com/docx/Io0adJ7vzooMScxeb6FlLoLmgdb">View Original</a>
+          </div>
+        </div>
+
+        <div class="section-category" style="margin-top: 32px;">Section B: Data Tools</div>
+        <div class="feature-list">
+          <div class="feature-row">
+            <strong>Real-time Dashboard</strong>
+            <span>View real-time LIVE metrics, product lists, traffic sources, audience profile, and downloadable reports.</span>
+            <a target="_blank" rel="noopener noreferrer" class="action-link" href="https://bytedance.larkoffice.com/docx/Ak1SdMKv1oxP3uxRptYcDw9EnOc">EN Manual</a>
+          </div>
+          <div class="feature-row">
+            <strong>Agency Data Center</strong>
+            <span>Review agency-bound creator LIVE room data, replays, trends, and performance details for structured operation review.</span>
+            <a target="_blank" rel="noopener noreferrer" class="action-link" href="https://bytedance.larkoffice.com/wiki/KW4awpml2ihhZjkje5icFa7hnth">Data Center Playbook</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="tab-panel" id="panel-compliance" role="tabpanel" aria-labelledby="tab-compliance">
+        <div class="section-header">
+          <span class="section-eyebrow">Guidance &amp; Compliance</span>
+          <h2 class="section-title">Open the Q3 agency guidance and keep daily execution compliance-ready</h2>
+          <p class="section-desc">This tab keeps the Q3 agency guidance link, daily LIVE compliance reminders, and visual quality prevention tips.</p>
+        </div>
+
+        <div class="grid grid-cards">
+          <section class="card">
+            <span class="card-tag">Guidance</span>
+            <h3>Q3 Agency LIVE Guidance</h3>
+            <p>Use the official Q3 agency guidance document for business direction, resource planning, and operation recommendations.</p>
+            <div class="card-actions">
+              <a target="_blank" rel="noopener noreferrer" class="action-link" href="https://bytedance.larkoffice.com/wiki/AF0xwqL1lisrYjkiprBc8MFnn2b?from=from_copylink">Open Guidance</a>
+            </div>
+          </section>
+          <section class="card">
+            <span class="card-tag">Compliance</span>
+            <h3>Daily LIVE Compliance Tips</h3>
+            <p>Share compliance reminders with hosts before each session and avoid prolonged static visuals, black-screen issues, lagging, and other avoidable operation risks.</p>
+            <ul>
+              <li>Use the Away feature when the host needs to leave temporarily.</li>
+              <li>Check network condition before and during LIVE.</li>
+              <li>Follow the latest official rule documents for all resource-related decisions.</li>
+            </ul>
+            <div class="card-actions">
+              <a target="_blank" rel="noopener noreferrer" class="action-link" href="https://bytedance.larkoffice.com/wiki/N609wMAc0i0NNEkUYUYcAGc9nvJ">Compliance Tips</a>
+            </div>
+          </section>
+          <section class="card">
+            <span class="card-tag">Visual quality</span>
+            <h3>LIVE Low Visual Quality</h3>
+            <p>Recent enforcement cases focus on low visual quality issues. Hosts should avoid long periods of static visuals, absence from screen, lagging, black screen, or abnormal loading.</p>
+            <ul>
+              <li>If the host needs to leave temporarily, use the Away feature instead of leaving an empty frame, covered camera, or virtual screen.</li>
+              <li>Check the network condition before and during LIVE to reduce lagging and black-screen risk.</li>
+              <li>Review recent bad cases with hosts before daily sessions and avoid similar room setup or streaming issues.</li>
+            </ul>
+            <div class="card-actions">
+              <a target="_blank" rel="noopener noreferrer" class="action-link" href="https://bytedance.larkoffice.com/wiki/YrclwUQjQiD02nk4T2RcxCSZnDV">View Original</a>
+            </div>
+          </section>
+        </div>
+      </article>
+    </section>
+
+    <footer class="footer">
+      <p>© TikTok LIVE Dining Ops | Agency-facing operations reference</p>
+      <p style="margin-top:10px; font-size:12px; color:#5f6f84; letter-spacing:0.03em;">Last updated: August 2026</p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const tabs = Array.from(document.querySelectorAll('.tab-button'));
+      const panels = Array.from(document.querySelectorAll('.tab-panel'));
+
+      function activateTab(tab) {
+        const target = tab.getAttribute('data-tab');
+
+        tabs.forEach((btn) => {
+          const isActive = btn === tab;
+          btn.classList.toggle('active', isActive);
+          btn.setAttribute('aria-selected', String(isActive));
+          btn.setAttribute('tabindex', isActive ? '0' : '-1');
+        });
+
+        panels.forEach((panel) => {
+          panel.classList.toggle('active', panel.id === 'panel-' + target);
+        });
+      }
+
+      tabs.forEach((tab, index) => {
+        tab.setAttribute('tabindex', index === 0 ? '0' : '-1');
+        tab.addEventListener('click', function () {
+          activateTab(tab);
+        });
+
+        tab.addEventListener('keydown', function (event) {
+          const currentIndex = tabs.indexOf(tab);
+          let nextIndex = null;
+
+          if (event.key === 'ArrowRight' || event.key === 'ArrowDown') nextIndex = (currentIndex + 1) % tabs.length;
+          if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+          if (event.key === 'Home') nextIndex = 0;
+          if (event.key === 'End') nextIndex = tabs.length - 1;
+
+          if (nextIndex !== null) {
+            event.preventDefault();
+            tabs[nextIndex].focus();
+            activateTab(tabs[nextIndex]);
+          }
+        });
+      });
+
+      document.querySelectorAll('a[href^="http"]').forEach(function (link) {
+        link.setAttribute('target', '_blank');
+        link.setAttribute('rel', 'noopener noreferrer');
+      });
+    })();
+  </script>
+</body>
+</html>
